@@ -41,6 +41,7 @@
 - [zcaceres/fetch-mcp](https://github.com/zcaceres/fetch-mcp) - A flexible HTTP fetching Model Context Protocol server.
 - [tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp) - Production ready MCP server with real-time search, extract, map & crawl.
 - [modelcontextprotocol/ext-skills](https://github.com/modelcontextprotocol/ext-skills) - MCP Extension for Skills discovery and distribution through MCP primitives. Maintained by the Skills Over MCP Working Group.
+- [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) - Chrome DevTools for coding agents
 
 ## 🚀 Samples
 
@@ -49,4 +50,5 @@
 - [microsoft/lets-learn-mcp-csharp](https://github.com/microsoft/lets-learn-mcp-csharp)
 - [skills/integrate-mcp-with-copilot](https://github.com/skills/integrate-mcp-with-copilot) - Learn how to use MCP Servers with GitHub Copilot
 - [christian-posta/mcp-auth-step-by-step](https://github.com/christian-posta/mcp-auth-step-by-step) - Step by step walkthrough of an MCP Authorization implementation
-- [nikiforovall/mcp-template-dotnet](https://github.com/nikiforovall/mcp-template-dotnet)
+- [nikiforovall/mcp-template-dotnet](https://github.com/nikiforovall/mcp-template-dotnet) - This repository contains a template for creating a Model Context Protocol (MCP) applications in .NET
+- [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) - from vibe coding to agentic engineering - practice makes claude perfect
