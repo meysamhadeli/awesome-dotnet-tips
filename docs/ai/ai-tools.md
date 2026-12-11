@@ -45,3 +45,4 @@
 - [speedyapply/JobSpy](https://github.com/speedyapply/JobSpy) - Jobs scraper library for LinkedIn, Indeed, Glassdoor, ZipRecruiter, Bayt, Naukri, BDJobs, HelloWork & SEEK
 - [langchain-ai/openwiki](https://github.com/langchain-ai/openwiki) - OpenWiki is a CLI that writes and maintains agent documentation for your codebase
 - [tt-a1i/archify](https://github.com/tt-a1i/archify) ⭐ - Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.
+- [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) ⭐ - Pre-indexed code knowledge graph, auto syncs on code changes, for fewer tokens, fewer tool calls, 100% local

@@ -49,6 +49,4 @@
 - [jakubkrehel/skills](https://github.com/jakubkrehel/skills) - A collection of agent skills that help you build great interfaces
 - [ibelick/ui-skills](https://github.com/ibelick/ui-skills) - Skills for Design Engineer
 - [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) - from vibe coding to agentic engineering - practice makes claude perfect
-- [langchain-ai/openwiki](https://github.com/langchain-ai/openwiki) - OpenWiki is a CLI that writes and maintains agent documentation for your codebase
 - [rishapgandhi/python-skills](https://github.com/rishapgandhi/python-skills) - AI-SDLC framework of skills, rules, and agent definitions that AI coding agents use to generate consistent, production-quality Python code
-- [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) ⭐ - Pre-indexed code knowledge graph, auto syncs on code changes, for fewer tokens, fewer tool calls, 100% local
