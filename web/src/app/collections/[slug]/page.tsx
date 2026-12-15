@@ -39,7 +39,7 @@ export function generateStaticParams() { return Object.keys(filesystemCollection
 export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const collection = filesystemCollections[slug] ?? filesystemCollections["cloud-native"];
-  const byLastUpdated = <T extends { name: string; lastModified: string }>(left: T, right: T) => right.lastModified.localeCompare(left.lastModified) || left.name.localeCompare(right.name);
+  const byLastUpdated = <T extends { name: string; lastModified: string }>(left: T, right: T) => Date.parse(right.lastModified) - Date.parse(left.lastModified) || left.name.localeCompare(right.name);
   const subcollections = [...collection.subcollections].sort(byLastUpdated);
   const topics = [...collection.topics].sort(byLastUpdated);
   const subcollectionItems: CardItem[] = subcollections.map(subcollection => ({
@@ -77,7 +77,8 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
       </nav>
       {subcollectionItems.length > 0 && <section className="sec" id="subcollections">
         <div className="sh"><h2>Sub-collections</h2><span className="muted">{subcollectionItems.length} SUB-COLLECTIONS</span></div>
-        <CardGrid items={subcollectionItems} />
+        <Spotlight items={subcollectionItems.slice(0, 5)} />
+        {subcollectionItems.length > 5 && <div className="more"><CardGrid items={subcollectionItems.slice(5)} /></div>}
       </section>}
       {topicItems.length > 0 && <section className="sec" id="topics">
         <div className="sh"><h2>Topics</h2><span className="muted">{topicItems.length} TOPICS</span></div>
