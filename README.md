@@ -1,12 +1,14 @@
+<div align="center">
+
 # Awesome .Net Tips
 
 > A curated list of awesome tips and tricks, resources, videos and articles in .NET, Software Architecture, Cloud-Native, Data and AI.
 
-**[Explore the Web Explorer](https://meysamhadeli.github.io/awesome-dotnet-tips/)**
+[![Browse Awesome .Net Tips](https://img.shields.io/badge/Browse-Awesome%20.Net%20Tips-7c3aed?style=for-the-badge)](https://meysamhadeli.github.io/awesome-dotnet-tips/)
 
 ![Awesome .NET Tips full homepage](web/assets/homepage.png)
 
-The site deploys automatically from `main` through GitHub Pages. Set **Pages > Build and deployment > Source** to **GitHub Actions** in repository settings.
+</div>
 
 ## Contents
 

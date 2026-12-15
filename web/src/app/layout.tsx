@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "./site.css";
+
+// Applies the saved theme before paint; light is the default.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
 export const metadata: Metadata = {
   title: "Awesome .NET Tips",
@@ -7,5 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+    <body>{children}</body>
+  </html>;
 }

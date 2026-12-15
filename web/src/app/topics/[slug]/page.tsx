@@ -2,6 +2,9 @@ import Link from "next/link";
 import fs from "node:fs";
 import path from "node:path";
 import { docsCatalog, type DocFile, type DocFolder } from "../../../generated/docs-catalog";
+import { CardGrid, Spotlight, initials, shortDate, type CardItem } from "../../../components/cards";
+import { SiteFooter, SiteHeader } from "../../../components/site-chrome";
+import { latestIn, resourcesIn, topicsIn } from "../../../lib/catalog-counts";
 
 type Resource = { title: string; href: string; description?: string };
 type Section = { label: string; icon: string; tone: string; resources: Resource[]; href?: string };
@@ -87,8 +90,8 @@ const generatedTopicFiles = (folder: DocFolder) => folder.files.map(file => {
     href: `/topics/${fileSlug(file)}`,
     description: `Explore resources and practical guidance for ${file.name}.`,
     resources: resourceSections.reduce((total, section) => total + section.resources.length, 0),
-    sections: resourceSections.length,
     resourceSections,
+    lastModified: file.lastModified,
   };
 });
 
@@ -151,16 +154,75 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const sections = isKubernetes ? kubernetesSections : generatedFolder ? generatedSections(generatedFolder) : generatedFile ? markdownSections(generatedFile) : [];
   const topicName = isKubernetes ? "Kubernetes" : generatedFolder?.name ?? generatedFile?.name ?? slug;
   const total = sections.reduce((sum, section) => sum + section.resources.length, 0);
-  return <main className="topic-detail-shell">
-    <header className="topbar detail-topbar"><Link className="brand" href="/"><span className="brand-mark">A</span><span>AWESOME .NET TIPS</span></Link><nav><Link href="/">EXPLORE</Link><span className="detail-current">{breadcrumb.map((item, index) => <span key={item.href}>{index > 0 && " / "}<Link href={item.href}>{item.name.toUpperCase()}</Link></span>)}</span></nav><a className="github-pill" href="https://github.com/meysamhadeli/awesome-dotnet-tips" target="_blank" rel="noreferrer">VIEW ON GITHUB ↗</a></header>
-    <section className="topic-hero"><span className="eyebrow">CLOUD NATIVE</span><h1>{topicName}</h1><p>Explore curated resources about {topicName}.</p><div className="detail-stats"><span><b>{total}</b> CURATED RESOURCES</span><span><b>{sections.length}</b> SECTION CARDS</span></div></section>
-    {generatedFolder ? <>
-      {generatedFolder.folders.length > 0 && <section className="subcollection-section"><div className="section-heading"><div><span className="kicker">BROWSE TOPIC</span><h2>Choose a sub-collection</h2></div><span className="count">{generatedFolder.folders.length} SUB-COLLECTIONS</span></div><div className="subcollection-grid">{generatedFolder.folders.map(child => <Link className="subcollection-card" href={`/topics/${folderSlug(child)}`} key={child.name}><strong>{child.name}</strong><span>{child.files.length + child.folders.length} topics</span></Link>)}</div></section>}
-      {generatedFolder.files.length > 0 && <section className="topic-section"><div className="section-heading"><div><span className="kicker">TOPICS</span><h2>Topics</h2></div><span className="count">{generatedFolder.files.length} TOPICS</span></div><div className="topic-grid">{generatedTopicFiles(generatedFolder).map(topic => <Link className="topic-card" href={topic.href} key={topic.name}><div className="topic-card-top"><span className="pill">{topicName.toUpperCase()}</span><span className="pill">{topic.sections} SECTIONS</span></div><h3>{topic.name}</h3><p>{topic.description}</p><div className="topic-card-meta">{topic.resourceSections.map(section => <span key={section.label}>{section.icon} {section.resources.length}</span>)}</div></Link>)}</div></section>}
-    </> : <>
-      <section className="topic-navigation"><div className="section-heading"><div><span className="kicker">NAVIGATE THIS TOPIC</span><h2>Sections</h2></div><span className="count">{sections.length} SECTIONS</span></div><div className="section-nav-grid">{sections.map(section => <a href={section.href ?? `#${section.label.toLowerCase()}`} key={section.label}><span className={`section-nav-icon ${section.tone}`}>{section.icon}</span><strong>{section.label}</strong><small>{section.href ? `${section.resources.length} files` : `${section.resources.length} links`}</small></a>)}</div></section>
-      <section className="topic-resources">{sections.filter(section => section.resources.length > 0 && !section.href).map(section => <div className="resource-section" id={section.label.toLowerCase()} key={section.label}><div className="section-heading"><div><span className="kicker">CURRENT SECTION</span><h2>{section.label}</h2></div><span className="count">{section.resources.length} SHOWN</span></div><div className="resource-list">{section.resources.map(resource => <a className={`resource-item ${section.tone}`} href={resource.href} target="_blank" rel="noreferrer" key={resource.title}><div className="resource-item-top"><span className="resource-kind">{section.label.slice(0, -1).toUpperCase()}</span></div><h3>{resource.title}</h3>{resource.description && <p>{resource.description}</p>}<div className="resource-item-footer"><span>{new URL(resource.href).hostname.replace("www.", "")}</span></div></a>)}</div></div>)}</section>
-    </>}
-    <footer><Link href="/collections/cloud-native">← BACK TO CLOUD NATIVE</Link><Link href="/">BACK TO COLLECTIONS</Link></footer>
-  </main>;
+  const sectionId = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const resourceSectionsToShow = sections.filter(section => section.resources.length > 0 && !section.href);
+  const subcollectionItems: CardItem[] = generatedFolder ? [...generatedFolder.folders].sort((left, right) => latestIn(right).localeCompare(latestIn(left)) || left.name.localeCompare(right.name)).map(child => ({
+    title: child.name,
+    href: `/topics/${folderSlug(child)}`,
+    description: `Browse ${topicsIn(child).length} topics in ${child.name}.`,
+    badge: "SUB-COLLECTION",
+    meta: [`${topicsIn(child).length} topics`, `${resourcesIn(child)} resources`],
+    mark: initials(child.name),
+    updated: latestIn(child),
+  })) : [];
+  const topicItems: CardItem[] = generatedFolder ? generatedTopicFiles(generatedFolder).sort((left, right) => right.lastModified.localeCompare(left.lastModified) || left.name.localeCompare(right.name)).map(topic => ({
+    title: topic.name,
+    href: topic.href,
+    description: topic.description,
+    badge: topicName,
+    meta: [`${topic.resources} resources`],
+    mark: initials(topic.name),
+    updated: topic.lastModified,
+  })) : [];
+  return <>
+    <SiteHeader trail={[...breadcrumb, { name: topicName }]} />
+    <main className="wrap">
+      <section className="dh">
+        <i className="ic">{initials(topicName)}</i>
+        <div>
+          <span className="kicker">TOPIC</span>
+          <h1>{topicName}</h1>
+          <p>Explore curated resources about {topicName}.</p>
+        </div>
+      </section>
+      <nav className="dtabs" aria-label="Topic summary">
+        <a href="#overview">Overview <em>{total}</em></a>
+        {generatedFolder ? <>
+          {subcollectionItems.length > 0 && <a href="#subcollections">Sub-collections <em>{subcollectionItems.length}</em></a>}
+          {topicItems.length > 0 && <a href="#topics">Topics <em>{topicItems.length}</em></a>}
+        </> : resourceSectionsToShow.map(section => <a href={`#${sectionId(section.label)}`} key={section.label}>{section.label} <em>{section.resources.length}</em></a>)}
+      </nav>
+      {generatedFolder ? <>
+        {subcollectionItems.length > 0 && <section className="sec" id="subcollections">
+          <div className="sh"><h2>Sub-collections</h2><span className="muted">{subcollectionItems.length} SUB-COLLECTIONS</span></div>
+          <CardGrid items={subcollectionItems} />
+        </section>}
+        {topicItems.length > 0 && <section className="sec" id="topics">
+          <div className="sh"><h2>Topics</h2><span className="muted">{topicItems.length} TOPICS</span></div>
+          <Spotlight items={topicItems.slice(0, 5)} />
+          {topicItems.length > 5 && <div className="more"><CardGrid items={topicItems.slice(5)} /></div>}
+        </section>}
+      </> : <div className="dl" id="overview">
+        <div>
+          {resourceSectionsToShow.map(section => <section className="sec-block" id={sectionId(section.label)} key={section.label}>
+            <h2>{section.label} <span className="muted">{section.resources.length}</span></h2>
+            <div className="rs">{section.resources.map((resource, index) => <a className="res" href={resource.href} target="_blank" rel="noreferrer" key={`${resource.href}-${index}`}><i className="ic">{section.icon}</i><div><b>{resource.title}</b><span>{resource.description ?? new URL(resource.href).hostname.replace("www.", "")}</span></div><em className="go">↗</em></a>)}</div>
+          </section>)}
+        </div>
+        <aside className="box">
+          <h3>At a glance</h3>
+          <p className="muted">{total} curated resources across {resourceSectionsToShow.length} sections.</p>
+          {generatedFile && <p className="muted">Last updated {shortDate(generatedFile.lastModified)}</p>}
+          <div className="box-list">{resourceSectionsToShow.map(section => <a href={`#${sectionId(section.label)}`} key={section.label}>{section.label} <b>{section.resources.length}</b></a>)}</div>
+        </aside>
+      </div>}
+      {generatedFolder && subcollectionItems.length === 0 && topicItems.length === 0 && <p className="empty">No topics in this section yet.</p>}
+      <section className="cta">
+        <h3>Missing a resource?</h3>
+        <p>Suggest a resource through a pull request and it can land in the next update.</p>
+        <a className="btn pri" href="https://github.com/meysamhadeli/awesome-dotnet-tips/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contribute a resource</a>
+      </section>
+    </main>
+    <SiteFooter />
+  </>;
 }

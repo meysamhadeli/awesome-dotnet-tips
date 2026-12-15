@@ -54,3 +54,4 @@
 - [ronnythedev/dotnet-clean-architecture-skills](https://github.com/ronnythedev/dotnet-clean-architecture-skills) ⭐ - 27 AI-ready skills for generating production-grade .NET code — Clean Architecture, CQRS, DDD. Works with Claude Code, GitHub Copilot, and Cursor
 - [johnpuksta/clean-architecture-agents](https://github.com/johnpuksta/clean-architecture-agents) - A repo for .NET Clean Architecture Agents and Skills useful for any generic C# implementation task
 - [VladislavFurdak/dotnet-architecture-skills](https://github.com/VladislavFurdak/dotnet-architecture-skills) - Comprehensive award-winning skills to start a .NET app from scratch
+- [lobehub/lobehub](https://github.com/lobehub/lobehub) - LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week
