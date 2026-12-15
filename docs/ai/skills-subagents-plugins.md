@@ -50,3 +50,7 @@
 - [ibelick/ui-skills](https://github.com/ibelick/ui-skills) - Skills for Design Engineer
 - [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) - from vibe coding to agentic engineering - practice makes claude perfect
 - [rishapgandhi/python-skills](https://github.com/rishapgandhi/python-skills) - AI-SDLC framework of skills, rules, and agent definitions that AI coding agents use to generate consistent, production-quality Python code
+- [wdm0006/python-skills](https://github.com/wdm0006/python-skills) - a set of claude skills for python development (and more) based on mcginniscommawill.com writings
+- [ronnythedev/dotnet-clean-architecture-skills](https://github.com/ronnythedev/dotnet-clean-architecture-skills) ⭐ - 27 AI-ready skills for generating production-grade .NET code — Clean Architecture, CQRS, DDD. Works with Claude Code, GitHub Copilot, and Cursor
+- [johnpuksta/clean-architecture-agents](https://github.com/johnpuksta/clean-architecture-agents) - A repo for .NET Clean Architecture Agents and Skills useful for any generic C# implementation task
+- [VladislavFurdak/dotnet-architecture-skills](https://github.com/VladislavFurdak/dotnet-architecture-skills) - Comprehensive award-winning skills to start a .NET app from scratch
