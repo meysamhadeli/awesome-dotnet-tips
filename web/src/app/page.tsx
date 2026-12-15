@@ -88,24 +88,15 @@ const subcollectionCards: SubcollectionCard[] = docsCatalog.flatMap(collection =
   lastModified: latestIn(folder),
 })));
 
-const sortTabs = [
-  { key: "recent", label: "Last Updated" },
-  { key: "az", label: "A-Z" },
-] as const;
-
 export default function Home() {
   const [query, setQuery] = useState("");
   const [activeGroup, setActiveGroup] = useState("All");
-  const [tab, setTab] = useState<(typeof sortTabs)[number]["key"]>("recent");
   const normalizedQuery = query.trim().toLowerCase();
   const matchesFilter = (name: string, collection: string) => (activeGroup === "All" || collection === activeGroup) && `${name} ${collection}`.toLowerCase().includes(normalizedQuery);
   const visibleCollections = useMemo(() => {
     const filtered = collectionCards.filter(collection => (activeGroup === "All" || collection.name === activeGroup) && `${collection.name} ${collection.description} ${collection.topics.join(" ")}`.toLowerCase().includes(normalizedQuery));
-    return [...filtered].sort((left, right) => {
-      if (tab === "az") return left.name.localeCompare(right.name);
-      return right.lastModified.localeCompare(left.lastModified) || left.name.localeCompare(right.name);
-    });
-  }, [activeGroup, normalizedQuery, tab]);
+    return [...filtered].sort((left, right) => right.lastModified.localeCompare(left.lastModified) || left.name.localeCompare(right.name));
+  }, [activeGroup, normalizedQuery]);
   const visibleSubcollections = subcollectionCards
     .filter(subcollection => matchesFilter(subcollection.name, subcollection.collection))
     .sort((left, right) => right.lastModified.localeCompare(left.lastModified) || left.name.localeCompare(right.name));
@@ -118,7 +109,6 @@ export default function Home() {
     badge: `${collection.subcollections} sub-collections`,
     meta: [`${collection.topicCount} topics`, `${collection.resourceCount} resources`],
     mark: initials(collection.name),
-    updated: collection.lastModified,
   }));
   const subcollectionItems: CardItem[] = visibleSubcollections.map(subcollection => ({
     title: subcollection.name,
@@ -127,10 +117,8 @@ export default function Home() {
     badge: subcollection.collection,
     meta: [`${subcollection.resources} resources`],
     mark: initials(subcollection.name),
-    updated: subcollection.lastModified,
   }));
-  const latestCollection = collectionItems.reduce<CardItem | undefined>((best, item) => !best || (item.updated ?? "") > (best.updated ?? "") ? item : best, undefined);
-  const otherCollectionItems = collectionItems.filter(item => item !== latestCollection);
+  const [latestCollection, ...otherCollectionItems] = collectionItems;
 
   return <>
     <SiteHeader />
@@ -141,10 +129,6 @@ export default function Home() {
         <label className="search"><span aria-hidden="true">⌕</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search collections and sub-collections" aria-label="Search collections and sub-collections" /></label>
         <div className="cur"><span className="lab">Jump to</span>{collectionCards.map(collection => <Link className="chip" href={`/collections/${collectionSlug(collection.name)}`} key={collection.name}>{collection.name}</Link>)}<a className="chip req" href={contributingUrl} target="_blank" rel="noreferrer">Request a Resource</a></div>
       </section>
-
-      <div className="tabs" role="tablist" aria-label="Sort collections">
-        {sortTabs.map(item => <button type="button" role="tab" aria-selected={tab === item.key} className={tab === item.key ? "on" : ""} key={item.key} onClick={() => setTab(item.key)}>{item.label}</button>)}
-      </div>
 
       <section className="sec" id="collections">
         <div className="sh"><h2>Browse by Category</h2><span className="muted">{visibleCollections.length} shown</span></div>

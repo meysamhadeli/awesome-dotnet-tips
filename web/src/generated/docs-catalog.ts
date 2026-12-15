@@ -8,7 +8,7 @@ export const docsCatalog: DocCollection[] = [
     "name": "Ai",
     "slug": "ai",
     "path": "docs/ai",
-    "lastModified": "2026-12-15T18:14:00+03:30",
+    "lastModified": "2026-12-16T01:27:05+03:30",
     "files": [
       {
         "name": "A2a",
@@ -169,7 +169,7 @@ export const docsCatalog: DocCollection[] = [
       {
         "name": "Skills Subagents Plugins",
         "path": "docs/ai/skills-subagents-plugins.md",
-        "lastModified": "2026-12-15T18:14:00+03:30",
+        "lastModified": "2026-12-16T01:27:05+03:30",
         "resourceCount": 49
       },
       {

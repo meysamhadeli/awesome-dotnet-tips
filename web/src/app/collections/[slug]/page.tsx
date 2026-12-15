@@ -49,7 +49,6 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
     badge: "SUB-COLLECTION",
     meta: [`${subcollection.topics} topics`],
     mark: initials(subcollection.name),
-    updated: subcollection.lastModified,
   }));
   const topicItems: CardItem[] = topics.map(topic => ({
     title: topic.name,
@@ -58,7 +57,6 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
     badge: collection.name,
     meta: [`${topic.resources} resources`],
     mark: initials(topic.name),
-    updated: topic.lastModified,
   }));
   const otherCollections = Object.entries(filesystemCollections).filter(([key]) => key !== slug);
   return <>

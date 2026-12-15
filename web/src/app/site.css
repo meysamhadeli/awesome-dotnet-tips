@@ -141,7 +141,8 @@ main.wrap { padding-bottom: 40px; }
 .dh .ic { width: 72px; height: 72px; border-radius: 18px; font-size: 22px; }
 .dh h1 { font-size: 40px; letter-spacing: -.03em; line-height: 1.1; }
 .dh p { margin-top: 6px; color: var(--mut); max-width: 64ch; }
-.dtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--bd); margin: 6px 0 26px; overflow-x: auto; }
+.dtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--bd); margin: 6px 0 26px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.dtabs::-webkit-scrollbar { display: none; }
 .dtabs a { padding: 10px 14px; color: var(--mut); border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 500; white-space: nowrap; }
 .dtabs a:hover { color: var(--fg); }
 .dtabs em { font-style: normal; font-size: 12px; background: var(--card2); border-radius: 10px; padding: 0 7px; margin-left: 6px; }

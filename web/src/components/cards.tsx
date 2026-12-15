@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export type CardItem = { title: string; href: string; description: string; badge: string; meta: string[]; mark: string; updated?: string };
+export type CardItem = { title: string; href: string; description: string; badge: string; meta: string[]; mark: string };
 
 export const shortDate = (iso: string) => iso.slice(0, 10);
 
@@ -13,7 +13,7 @@ function CardBody({ item }: { item: CardItem }) {
   return <>
     <div className="ct"><i className="ic">{item.mark}</i><div className="nm"><b>{item.title}</b><span>{item.badge}</span></div></div>
     <p>{item.description}</p>
-    <div className="cf">{item.meta.map((text, index) => <span className={index === 0 ? "cat" : undefined} key={text}>{text}</span>)}{item.updated && <span className="upd">Updated {shortDate(item.updated)}</span>}</div>
+    <div className="cf">{item.meta.map((text, index) => <span className={index === 0 ? "cat" : undefined} key={text}>{text}</span>)}</div>
   </>;
 }
 

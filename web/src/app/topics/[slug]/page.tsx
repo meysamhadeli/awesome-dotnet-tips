@@ -2,7 +2,7 @@ import Link from "next/link";
 import fs from "node:fs";
 import path from "node:path";
 import { docsCatalog, type DocFile, type DocFolder } from "../../../generated/docs-catalog";
-import { CardGrid, Spotlight, initials, shortDate, type CardItem } from "../../../components/cards";
+import { CardGrid, Spotlight, initials, type CardItem } from "../../../components/cards";
 import { SiteFooter, SiteHeader } from "../../../components/site-chrome";
 import { latestIn, resourcesIn, topicsIn } from "../../../lib/catalog-counts";
 
@@ -163,7 +163,6 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
     badge: "SUB-COLLECTION",
     meta: [`${topicsIn(child).length} topics`, `${resourcesIn(child)} resources`],
     mark: initials(child.name),
-    updated: latestIn(child),
   })) : [];
   const topicItems: CardItem[] = generatedFolder ? generatedTopicFiles(generatedFolder).sort((left, right) => right.lastModified.localeCompare(left.lastModified) || left.name.localeCompare(right.name)).map(topic => ({
     title: topic.name,
@@ -172,7 +171,6 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
     badge: topicName,
     meta: [`${topic.resources} resources`],
     mark: initials(topic.name),
-    updated: topic.lastModified,
   })) : [];
   return <>
     <SiteHeader trail={[...breadcrumb, { name: topicName }]} />
@@ -209,12 +207,6 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
             <div className="rs">{section.resources.map((resource, index) => <a className="res" href={resource.href} target="_blank" rel="noreferrer" key={`${resource.href}-${index}`}><i className="ic">{section.icon}</i><div><b>{resource.title}</b><span>{resource.description ?? new URL(resource.href).hostname.replace("www.", "")}</span></div><em className="go">↗</em></a>)}</div>
           </section>)}
         </div>
-        <aside className="box">
-          <h3>At a glance</h3>
-          <p className="muted">{total} curated resources across {resourceSectionsToShow.length} sections.</p>
-          {generatedFile && <p className="muted">Last updated {shortDate(generatedFile.lastModified)}</p>}
-          <div className="box-list">{resourceSectionsToShow.map(section => <a href={`#${sectionId(section.label)}`} key={section.label}>{section.label} <b>{section.resources.length}</b></a>)}</div>
-        </aside>
       </div>}
       {generatedFolder && subcollectionItems.length === 0 && topicItems.length === 0 && <p className="empty">No topics in this section yet.</p>}
       <section className="cta">
