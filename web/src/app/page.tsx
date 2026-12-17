@@ -95,11 +95,11 @@ export default function Home() {
   const matchesFilter = (name: string, collection: string) => (activeGroup === "All" || collection === activeGroup) && `${name} ${collection}`.toLowerCase().includes(normalizedQuery);
   const visibleCollections = useMemo(() => {
     const filtered = collectionCards.filter(collection => (activeGroup === "All" || collection.name === activeGroup) && `${collection.name} ${collection.description} ${collection.topics.join(" ")}`.toLowerCase().includes(normalizedQuery));
-    return [...filtered].sort((left, right) => right.lastModified.localeCompare(left.lastModified) || left.name.localeCompare(right.name));
+    return [...filtered].sort((left, right) => Date.parse(right.lastModified) - Date.parse(left.lastModified) || left.name.localeCompare(right.name));
   }, [activeGroup, normalizedQuery]);
   const visibleSubcollections = subcollectionCards
     .filter(subcollection => matchesFilter(subcollection.name, subcollection.collection))
-    .sort((left, right) => right.lastModified.localeCompare(left.lastModified) || left.name.localeCompare(right.name));
+    .sort((left, right) => Date.parse(right.lastModified) - Date.parse(left.lastModified) || left.name.localeCompare(right.name));
   const groups = ["All", ...collectionCards.map(collection => collection.name)];
   const topicCount = collectionCards.reduce((total, collection) => total + collection.topicCount, 0);
   const collectionItems: CardItem[] = visibleCollections.map(collection => ({
