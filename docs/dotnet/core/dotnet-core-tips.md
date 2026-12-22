@@ -4,6 +4,7 @@
 ## 📕 Articles
 
 - [davidfowl/AspNetCoreGuidance](https://github.com/davidfowl/AspNetCoreDiagnosticScenarios/blob/master/AspNetCoreGuidance.md)
+- [.NET Banker's Rounding vs SQL Server ROUND() Cutover Drift](https://quorumproof.com/blog/dotnet-bankers-rounding-cutover-bug/) - Walkthrough of MidpointRounding.ToEven vs SQL Server midpoint rounding drift with a 1M-case benchmark and offline tie-out CLI.
 
 ## 🔖 Samples
 
