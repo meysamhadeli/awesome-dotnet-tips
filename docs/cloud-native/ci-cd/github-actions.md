@@ -20,3 +20,4 @@
 - [semantic-release/semantic-release](https://github.com/semantic-release/semantic-release)
 - [release-drafter/release-drafter](https://github.com/release-drafter/release-drafter)
 - [googleapis/release-please](https://github.com/googleapis/release-please)
+- [zipline-ci/fast-artifact](https://github.com/zipline-ci/fast-artifact)
