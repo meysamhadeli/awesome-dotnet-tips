@@ -43,6 +43,7 @@
 - [LeanMeanCleanApps/CleanMinimalApi](https://github.com/LeanMeanCleanApps/CleanMinimalApi) - A `dotnet new` template for an ASP.NET Core Minimal API on .NET 10 with Clean Architecture, EF Core, Scalar and OpenTelemetry.
 - [LeanMeanCleanApps/CleanModelContextProtocol](https://github.com/LeanMeanCleanApps/CleanModelContextProtocol) - A `dotnet new` template for a Model Context Protocol server on .NET 10 using the official C# SDK, with Clean Architecture and OpenTelemetry.
 - [LeanMeanCleanApps/CleanWebApi](https://github.com/LeanMeanCleanApps/CleanWebApi) - A `dotnet new` template for a controller-based ASP.NET Core Web API on .NET 10 with Clean Architecture, EF Core, Scalar and OpenTelemetry.
+- [Meridian-15/maui-ios-without-mac](https://github.com/Meridian-15/maui-ios-without-mac) - MIT .NET 11 template for building .NET MAUI and Uno Platform iOS apps on GitHub Actions macOS runners with simulator screenshot capture and unsigned Release builds.
 
 <div align="right">
   <b><a href="#contents">↥ Back To Top</a></b>
