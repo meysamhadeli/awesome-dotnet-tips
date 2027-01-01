@@ -55,3 +55,12 @@
 - [johnpuksta/clean-architecture-agents](https://github.com/johnpuksta/clean-architecture-agents) - A repo for .NET Clean Architecture Agents and Skills useful for any generic C# implementation task
 - [VladislavFurdak/dotnet-architecture-skills](https://github.com/VladislavFurdak/dotnet-architecture-skills) - Comprehensive award-winning skills to start a .NET app from scratch
 - [lobehub/lobehub](https://github.com/lobehub/lobehub) - LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week
+- [MemPalace/mempalace](https://github.com/MemPalace/mempalace) - The best-benchmarked open-source AI memory system. And it's free
+- [heydamir/unslop](https://github.com/heydamir/unslop) - A Claude skill that turns vibecoded, AI-looking UI into a designed interface
+- [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) - Skills shared by Baoyu for improving daily work efficiency with AI Agents (Claude Code, Codex, etc.)
+- [MengTo/Skills](https://github.com/MengTo/Skills) - Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games
+- [emilkowalski/skills](https://github.com/emilkowalski/skills) - Skills for Designers and Engineers
+- [Nutlope/hallmark](https://github.com/Nutlope/hallmark) - Anti-AI-slop design skill for Claude Code, Cursor, and Codex
+- [paperclipai/paperclip](https://github.com/paperclipai/paperclip) - The open-source app everyone uses to manage agents at work
+- [pbakaus/impeccable](https://github.com/pbakaus/impeccable) - The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships
+- [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) - Security scanner for AI agent skills.

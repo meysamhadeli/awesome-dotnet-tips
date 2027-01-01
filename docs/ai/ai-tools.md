@@ -48,3 +48,5 @@
 - [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) ⭐ - Pre-indexed code knowledge graph, auto syncs on code changes, for fewer tokens, fewer tool calls, 100% local
 - [feritzcan2/AutoJob](https://github.com/feritzcan2/AutoJob) ⭐ - AI job search & auto-apply desktop app: finds jobs on LinkedIn, Indeed, StepStone and 25+ job sites, scores them against your CV
 - [vesaias/JobNavigator](https://github.com/vesaias/JobNavigator) - Self-hosted, multi-account job-hunt automation: scrape career pages and job boards, score jobs against your résumés with AI
+- [HarnessRouter/harnessrouter](https://github.com/HarnessRouter/harnessrouter) - Run Codex, Claude Code, Hermes, PI, DSH, and more through one API, with sessions, streaming, files, cancellation, and failure handling
+- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) - OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace
